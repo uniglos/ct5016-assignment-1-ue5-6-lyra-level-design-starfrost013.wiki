@@ -2,9 +2,26 @@ The initial design and concept of the Nuclear Boxing Initiative level started in
 
 ## Gallery / Moodboard 
 
-![images](https://github.com/user-attachments/assets/ea6f7671-acd8-483e-a6c4-d081cb013b9c) 
+![images](https://github.com/user-attachments/assets/ea6f7671-acd8-483e-a6c4-d081cb013b9c)
+ 
 _The safe zone Half-Life Deathmatch "crossfire" from outside_
+
 ![xrd-exrd](https://github.com/user-attachments/assets/16d645e3-3dd3-4e00-93f5-7f9915c2ee32) 
-_Vince McMahon sniffing money in a somewhat popular online meme.
+
+_Vince McMahon sniffing money in a somewhat popular online meme._
+
 ![images](https://github.com/user-attachments/assets/8d73eb2e-bfb3-4db9-9339-430b819b854e) 
+
 _Saul Goodman on the floor after being knocked out_
+
+add more
+
+## Design 
+After the general theme (a nuclear-armed boxing ring) was established the initial development of the level was constructed. A node map was created to mock up the overall level design prior to actually starting any development on the level; the design was inspired by the sparse design of the Better Call Saul boxing ring; most boxing rings have extensive services available for spectators, but as the fight between Hamlin and Goodman occurred within a gym, there was mostly just a boxing ring. I also wanted a low TTK for frenetic action and a high level of verticality. 
+
+The result was this: 
+<img width="480" height="270" alt="NodemapV1" src="https://github.com/user-attachments/assets/76fc7b2d-e0e1-47ef-934a-54be01fcbbfa" />
+
+On 30 September 2025 this design was presented to at a Level Design lecture and it immediately became obvious that the level design was extremely controversial; a partially satirical tierlist-format competition was held in order to rank all of the hypothetical level designs and the level ultimately received a B. However, the overall rating disguises the extreme controversy inherent to the level design - while most levels were ranked either B or C by most people, my level was ranked everything from S (the highest tier) to F. The design was considered as very unique, esepcially the "Super Ultra DEATH Zone" section. However immediate issues were identified such as several of the spawn points being connected to each other and the "DEATH ZONE" being an oxymoron, as it was actually the safe area that you went to in order to not be killed by a nuclear bomb. Therefore an updated nodemap was created:
+
+<img width="480" height="270" alt="NodemapV2" src="https://github.com/user-attachments/assets/30ffab3f-a105-4a33-8590-f69f623d96a2" />
