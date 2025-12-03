@@ -48,10 +48,15 @@ I am not a particularly large fan of Blueprints, so I chose to implement the nuc
 ***
 
 **Unarmed: ** The bomb continually checks the distance of every player from the bomb. If it is less than the contents of the UPROPERTY `attackRadius`, the bomb will change its state to **Armed.**
+
 **Armed: ** The bomb will print a message and count down from the contents of its UPROPERTY `warningTimeMS`. It should also play a sound, but there was not time available to do that. After the timer has elapsed, the bomb will change its state to **Armed**.
+
 **Firing: **: The bomb will print a message. It should also play another sound, but there was not time available to do that; after printing the message it changes to the state **Fired**. This state is mostly just a placeholder for future expansion; one example of such expansion would be to allow the players to see the bomb being fired at them.
+
 **Fired: **: The bomb will kill all players that are not within a radius specified by the UPROPERTY `safetyRadius`. They will not have any deaths awarded to them; this is a bug, but after evaluation of the implications of awarding kills it became a deliberate design decision that was kept as is. It was believed that it would not be fair to award kills or deaths for nuke victims; the combat advantage of temporarily incapacitating all of the players on the map is likely enough. After killing the players, the bomb will change to the state **Cooldown**.
+
 **Cooldown: **: The bomb will print another message and count down from the contents of its UPROPERTY `cooldownTimeMS`. While this timer is running, it is not possible to activate the bomb. The bomb will change its state to **Unarmed** after the timer elapses.
+
  
 ### Feedback
 
