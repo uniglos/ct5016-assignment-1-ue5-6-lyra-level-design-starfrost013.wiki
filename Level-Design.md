@@ -30,11 +30,11 @@ On 30 September 2025 this design was presented to at a Level Design lecture and 
 This fixed the issue of the map spawn points for different teams being connected to each other and added the concept of an underground car park area, which was later dropped for making the map too large and not really making any thematic sense (insofar as a nuclear facility being attached to a boxing ring makes any thematic sense). After this design was completed the in-engine development of the level started. A playtest was scheduled not long later and a basic version of the level had to be up and running; this became Iteration 1. I decided to merge the antigravity room into the main room in order to (perhaps it could be explained as a bouncy castle); it also transpired that no special programming was required to implement this as two sets of Lyra standard boost pads, one set to go up and another set to go down, easily sufficed. Various other tests were also attempted such as a moving object (successful) and a damage pad (partially successful; it only ever harmed the player if they had less than 100 health). 
 
 ## Iteration 1
-The original version of the level did not have the nuke as there was not sufficient time to research and develop it. The level basically consisted of a boxing ring and "anti-gravity pads" surrounded by some corridors, with a very basic sketch layout of the rest of the level including several exterior areas leading up to the nuclear facility, with a "I am sorry" .
+The original version of the level did not have the nuke as there was not sufficient time to research and develop it. The level basically consisted of a boxing ring and "anti-gravity pads" surrounded by some corridors, with a very basic sketch layout of the rest of the level including several exterior areas leading up to the nuclear facility, with a "I am sorry" sign placed to apologise for the lack of the nuclear bomb.
 
 (screenshot here)
 
-The original intention w
+The original intention while designing the level was to 
 
 ### Playtest & Feedback
 ## Iteration 2
@@ -43,6 +43,16 @@ The original intention w
 
 ### Nuclear Bomb Implementation
 
+I am not a particularly large fan of Blueprints, so I chose to implement the nuclear bomb as an Unreal Actor in C++ (visual scripting does not really flow with my way of working); aspects of the nuclear bomb's operation are exposed via `UPROPERTY`s in order to allow map makers to work with the. The nuke is implemented as a state machine with several states: 
+
+***
+
+**Unarmed: ** The bomb continually checks the distance of every player from the bomb. If it is less than the contents of the UPROPERTY `attackRadius`, the bomb will change its state to **Armed.**
+**Armed: ** The bomb will print a message and count down from the contents of its UPROPERTY `warningTimeMS`. It should also play a sound, but there was not time available to do that. After the timer has elapsed, the bomb will change its state to **Armed**.
+**Firing: **: The bomb will print a message. It should also play another sound, but there was not time available to do that; after printing the message it changes to the state **Fired**. This state is mostly just a placeholder for future expansion; one example of such expansion would be to allow the players to see the bomb being fired at them.
+**Fired: **: The bomb will kill all players that are not within a radius specified by the UPROPERTY `safetyRadius`. They will not have any deaths awarded to them; this is a bug, but after evaluation of the implications of awarding kills it became a deliberate design decision that was kept as is. It was believed that it would not be fair to award kills or deaths for nuke victims; the combat advantage of temporarily incapacitating all of the players on the map is likely enough. After killing the players, the bomb will change to the state **Cooldown**.
+**Cooldown: **: The bomb will print another message and count down from the contents of its UPROPERTY `cooldownTimeMS`. While this timer is running, it is not possible to activate the bomb. The bomb will change its state to **Unarmed** after the timer elapses.
+ 
 ### Feedback
 
 ## Iteration 3
