@@ -47,9 +47,9 @@ I am not a particularly large fan of Blueprints, so I chose to implement the nuc
 
 ***
 
-**Unarmed** The bomb continually checks the distance of every player from the bomb. If it is less than the contents of the UPROPERTY `attackRadius`, the bomb will change its state to **Armed.**
+**Unarmed**: The bomb continually checks the distance of every player from the bomb. If it is less than the contents of the UPROPERTY `attackRadius`, the bomb will change its state to **Armed.**
 
-**Armed** The bomb will print a message and count down from the contents of its UPROPERTY `warningTimeMS`. It should also play a sound, but there was not time available to do that. After the timer has elapsed, the bomb will change its state to **Armed**.
+**Armed**: The bomb will print a message and count down from the contents of its UPROPERTY `warningTimeMS`. It should also play a sound, but there was not time available to do that. After the timer has elapsed, the bomb will change its state to **Armed**.
 
 **Firing**: The bomb will print a message. It should also play another sound, but there was not time available to do that; after printing the message it changes to the state **Fired**. This state is mostly just a placeholder for future expansion; one example of such expansion would be to allow the players to see the bomb being fired at them.
 
