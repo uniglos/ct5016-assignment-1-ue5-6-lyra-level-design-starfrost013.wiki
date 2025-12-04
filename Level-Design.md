@@ -19,7 +19,7 @@ add more
 ## Design 
 After the general theme of the level (a nuclear-armed boxing ring) was established the initial development of the level was constructed. A node map was created to mock up the overall level design prior to actually starting any development on the level; the design was inspired by the sparse design of the Better Call Saul boxing ring - most boxing rings have extensive services available for spectators, but as the fight between Hamlin and Goodman occurred within a gym, there was mostly just a boxing ring - I also wanted a low TTK for frenetic action and a high level of verticality so implemented several floors and corridors around the level. 
 
-The result was this: 
+The result of these design goals applied to a nodemap was this: 
 
 <img width="480" height="270" alt="NodemapV1" src="https://github.com/user-attachments/assets/76fc7b2d-e0e1-47ef-934a-54be01fcbbfa" />
 
@@ -41,6 +41,7 @@ Overall, this version of the level was not particularly good - it had basically 
 The feedback from the playtest of the first iteration of the level was an extremely mixed bag and the level of controversy increased from the nodemap evaluation. Overall, 26 people responded to the poll; the first and possibly most interesting question in the poll was the overall rating of the level:
 
 <img width="801" height="404" alt="image" src="https://github.com/user-attachments/assets/3f638ea9-e519-4642-ba01-d3dab6277c78" />
+
 _The most common rating being 7/10 is interesting, as this is approximately similar to the average game review. This may be due to games having a level of inherent fun that rates their rating to the average observer above the average._
 
 As you can see, nearly every single score except 9 was given to the level. The average rating of the level was a mediocre 5.65/10 and the standard deviation of this dataset is a fairly high 2.36; I doubt that the answers to this question are accurately showing the actual evaluation of the level and are more a comment on the feelings around the level's concept. The many further questions are more interesting; the level was rated as having a good concept (3.30) but with a high level of variation (you can't please everyone). The questions on gameplay were intended to evaluate the enjoyment of the base Lyra experience and tended to be very slightly above average. The actual level aspects were also considered to be a mixed bag by the playtesters; verticality was interestingly rated as 2.73 stars on average, despite there being very little actual verticality, and pickups were rated at a mere 2.08 stars on average, indicating the need ffor serious improvements. Routing was listed as 2.73 stars as well (probalby because there simply wasn't much to route around); the map was also generally considered too big and the player movement speed too small. However, the variety of the spawn points came in for praise (with 73% considering them "varied enough"). The main complaint about the map was a lack of nuclear bombs, as well as an overall lack of things to do, which caused every single player to focus themselves in the main spawn room. Notably, one particularly unhappy person called for the entire concept of the level to be changed.
@@ -50,8 +51,6 @@ As you can see, nearly every single score except 9 was given to the level. The a
 It was pretty obvious that the level needed a large number of changes and basically a large redesign. To this point, the level was encased in order to prevent people from falling off of the map, the nuclear bomb was implemetned
 
 (screenshot here)
-
-
 
 ### Nuclear Bomb Implementation
 
