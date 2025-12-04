@@ -1,4 +1,4 @@
-The initial design and concept of the Nuclear Boxing Initiative level started in September 2025. I wanted to create a level with a truly unique concept that few had seen before. The idea was inspired by the classic Half-Life 1 Deathmatch level "crossfire" (where the player can press a button to release a missile that kills everyone that is not within a certain building) and by the design of real boxing arenas (which I have always found interesting as a space). There were two specific inspirations for the boxing theme of this level - the online meme where Vince McMahon (ex-head of WWE) snorts money as if it was a drug, as well as a scene in Season 6 Episode 5 of Better Call Saul, when Howard Hamlin enters into a fistfight with Saul Goodman and knocks him out, in an effort to stop and out of anger towards his harassment of him.
+The initial design and concept of the Nuclear Boxing Initiative level started in September 2025. I wanted to create a compact and well-designed level with a truly unique concept that few had seen before. The idea was inspired by the classic Half-Life 1 Deathmatch level "crossfire", where the player can press a button to release a missile that kills everyone that is not within a certain building (although they have to fight their way to it as there is an armory right next to it), and by the design of real boxing arenas (which I have always found interesting as a space). There were two specific inspirations for the boxing theme of this level - the online meme where Vince McMahon (ex-head of WWE) snorts money as if it was a drug, as well as a scene in Season 6 Episode 5 of Better Call Saul, when Howard Hamlin enters into a fistfight with Saul Goodman and knocks him out, in an effort to stop and out of anger towards his harassment of him.
 
 ## Gallery / Moodboard 
 
@@ -17,7 +17,7 @@ _Saul Goodman on the floor after being knocked out_
 add more
 
 ## Design 
-After the general theme (a nuclear-armed boxing ring) was established the initial development of the level was constructed. A node map was created to mock up the overall level design prior to actually starting any development on the level; the design was inspired by the sparse design of the Better Call Saul boxing ring; most boxing rings have extensive services available for spectators, but as the fight between Hamlin and Goodman occurred within a gym, there was mostly just a boxing ring. I also wanted a low TTK for frenetic action and a high level of verticality so implemented several floors and corridors around the level. 
+After the general theme of the level (a nuclear-armed boxing ring) was established the initial development of the level was constructed. A node map was created to mock up the overall level design prior to actually starting any development on the level; the design was inspired by the sparse design of the Better Call Saul boxing ring - most boxing rings have extensive services available for spectators, but as the fight between Hamlin and Goodman occurred within a gym, there was mostly just a boxing ring - I also wanted a low TTK for frenetic action and a high level of verticality so implemented several floors and corridors around the level. 
 
 The result was this: 
 
@@ -30,23 +30,32 @@ On 30 September 2025 this design was presented to at a Level Design lecture and 
 This fixed the issue of the map spawn points for different teams being connected to each other and added the concept of an underground car park area, which was later dropped for making the map too large and not really making any thematic sense (insofar as a nuclear facility being attached to a boxing ring makes any thematic sense). After this design was completed the in-engine development of the level started. A playtest was scheduled not long later and a basic version of the level had to be up and running; this became Iteration 1. I decided to merge the antigravity room into the main room in order to (perhaps it could be explained as a bouncy castle); it also transpired that no special programming was required to implement this as two sets of Lyra standard boost pads, one set to go up and another set to go down, easily sufficed. Various other tests were also attempted such as a moving object (successful) and a damage pad (partially successful; it only ever harmed the player if they had less than 100 health). 
 
 ## Iteration 1
-The original version of the level did not have the nuke as there was not sufficient time to research and develop it. The level basically consisted of a boxing ring and "anti-gravity pads" surrounded by some corridors, with a very basic sketch layout of the rest of the level including several exterior areas leading up to the nuclear facility, with a "I am sorry" sign placed to apologise for the lack of the nuclear bomb. There was not really much else in the level. 
+The original version of the level did not have the nuke as there was not sufficient time to research and develop it. The level basically consisted of a boxing ring and "anti-gravity pads" surrounded by some corridors, with a very basic sketch layout of the rest of the level including several exterior areas leading up to the nuclear facility, with a "I am sorry" sign placed to apologise for the lack of the nuclear bomb; there was not really much else in the level other than a few pickups and spawn points, whoich were placed very hurriedly at the last minute. I also decided to avoid making any changes to the base Lyra gameplay to start with in order to allow feedback on how the gameplay of Lyra would adapt to the geometry of my level. 
+
+Overall, this version of the level was not particularly good - it had basically one thing to do, the primary gimmick of the level was not even implemented and the level was poorly designed, with the ability to fall off being present. 
 
 (screenshot here)
 
-The original intention while designing the level was to try and create a compact level
-
 ### Playtest & Feedback
 
-The feedback from the playtest of the first iteration of the level was an extremely mixed bag and the level of controversy increased from the nodemap evaluation. 
+The feedback from the playtest of the first iteration of the level was an extremely mixed bag and the level of controversy increased from the nodemap evaluation. Overall, 26 people responded to the poll; the first and possibly most interesting question in the poll was the overall rating of the level:
 
-## Iteration 2
+<img width="801" height="404" alt="image" src="https://github.com/user-attachments/assets/3f638ea9-e519-4642-ba01-d3dab6277c78" />
+_The most common rating being 7/10 is interesting, as this is approximately similar to the average game review. This may be due to games having a level of inherent fun that rates their rating to the average observer above the average._
 
-### Redesigning the Level
+As you can see, nearly every single score except 9 was given to the level. The average rating of the level was a mediocre 5.65/10 and the standard deviation of this dataset is a fairly high 2.36; I doubt that the answers to this question are accurately showing the actual evaluation of the level and are more a comment on the feelings around the level's concept. The many further questions are more interesting; the level was rated as having a good concept (3.30) but with a high level of variation (you can't please everyone). The questions on gameplay were intended to evaluate the enjoyment of the base Lyra experience and tended to be very slightly above average. The actual level aspects were also considered to be a mixed bag by the playtesters; verticality was interestingly rated as 2.73 stars on average, despite there being very little actual verticality, and pickups were rated at a mere 2.08 stars on average, indicating the need ffor serious improvements. Routing was listed as 2.73 stars as well (probalby because there simply wasn't much to route around); the map was also generally considered too big and the player movement speed too small. However, the variety of the spawn points came in for praise (with 73% considering them "varied enough"). The main complaint about the map was a lack of nuclear bombs, as well as an overall lack of things to do, which caused every single player to focus themselves in the main spawn room. Notably, one particularly unhappy person called for the entire concept of the level to be changed.
+
+## Iteration 2 - Redesigning the Level
+
+It was pretty obvious that the level needed a large number of changes and basically a large redesign. To this point, the level was encased in order to prevent people from falling off of the map, the nuclear bomb was implemetned
+
+(screenshot here)
+
+
 
 ### Nuclear Bomb Implementation
 
-I am not a particularly large fan of Blueprints, so I chose to implement the nuclear bomb as an Unreal Actor in C++ (visual scripting does not really flow with my way of working); aspects of the nuclear bomb's operation are exposed via `UPROPERTY`s in order to allow map makers to work with the. The nuke is implemented as a state machine with several states: 
+I am not a particularly large fan of Blueprints, so I chose to implement the nuclear bomb as an Unreal Actor in C++ (visual scripting does not really flow with my way of working); aspects of the nuclear bomb's operation are exposed via `UPROPERTY`s in order to allow map makers to change aspects of the weapon's behaviour without having to modify its code. The nuke is implemented as a state machine with several states: 
 
 ***
 
@@ -61,6 +70,9 @@ I am not a particularly large fan of Blueprints, so I chose to implement the nuc
 **Cooldown**: The bomb will print another message and count down from the contents of its UPROPERTY `cooldownTimeMS`. While this timer is running, it is not possible to activate the bomb. The bomb will change its state to **Unarmed** after the timer elapses.
  
 ### Feedback
+
+<img width="791" height="361" alt="image" src="https://github.com/user-attachments/assets/7ac119b1-a139-4f20-9587-60e5ab085247" />
+
 
 ## Iteration 3
  
