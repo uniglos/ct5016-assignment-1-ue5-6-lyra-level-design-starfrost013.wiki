@@ -1,4 +1,4 @@
-The initial design and concept of the Nuclear Boxing Initiative level started in September 2025. I wanted to create a compact and well-designed level with a truly unique concept that few had seen before. The idea was inspired by the classic Half-Life 1 Deathmatch level "crossfire", where the player can press a button to release a missile that kills everyone that is not within a certain building (although they have to fight their way to it as there is an armory right next to it), and by the design of real boxing arenas (which I have always found interesting as a space). There were two specific inspirations for the boxing theme of this level - the online meme where Vince McMahon (ex-head of WWE) snorts money as if it was a drug, as well as a scene in Season 6 Episode 5 of Better Call Saul, when Howard Hamlin enters into a fistfight with Saul Goodman and knocks him out, in an effort to stop and out of anger towards his harassment of him.
+The initial design and concept of the Nuclear Boxing Initiative level started in September 2025. I wanted to create a compact and well-designed level with a truly unique concept that few had seen before. The idea was inspired by the classic Half-Life 1 Deathmatch level "crossfire", where the player can press a button to release a missile that kills everyone that is not within a certain building (although they have to fight their way to it as there is an armory right next to it), and by the design of real boxing arenas (which I have always found interesting as a space). There were two specific inspirations for the boxing theme of this level - the online meme where Vince McMahon (ex-head of WWE) snorts money as if it was a drug, as well as a scene in Season 6 Episode 5 of Better Call Saul, when Howard Hamlin enters into a fistfight with Saul Goodman and knocks him out, in an effort to stop and out of anger towards his harassment of him and attempts to sabotage his life.
 
 ## Gallery / Moodboard 
 
@@ -30,7 +30,7 @@ On 30 September 2025 this design was presented to at a Level Design lecture and 
 This fixed the issue of the map spawn points for different teams being connected to each other and added the concept of an underground car park area, which was later dropped for making the map too large and not really making any thematic sense (insofar as a nuclear facility being attached to a boxing ring makes any thematic sense). After this design was completed the in-engine development of the level started. A playtest was scheduled not long later and a basic version of the level had to be up and running; this became Iteration 1. I decided to merge the antigravity room into the main room in order to (perhaps it could be explained as a bouncy castle); it also transpired that no special programming was required to implement this as two sets of Lyra standard boost pads, one set to go up and another set to go down, easily sufficed. Various other tests were also attempted such as a moving object (successful) and a damage pad (partially successful; it only ever harmed the player if they had less than 100 health). 
 
 ## Iteration 1
-The original version of the level did not have the nuke as there was not sufficient time to research and develop it. The level basically consisted of a boxing ring and "anti-gravity pads" surrounded by some corridors, with a very basic sketch layout of the rest of the level including several exterior areas leading up to the nuclear facility, with a "I am sorry" sign placed to apologise for the lack of the nuclear bomb; there was not really much else in the level other than a few pickups and spawn points, whoich were placed very hurriedly at the last minute. I also decided to avoid making any changes to the base Lyra gameplay to start with in order to allow feedback on how the gameplay of Lyra would adapt to the geometry of my level. 
+The original version of the level did not have the nuke as there was not sufficient time to research and develop it. The level basically consisted of a boxing ring and "anti-gravity pads" surrounded by some corridors, with a very basic sketch layout of the rest of the level including several exterior areas leading up to the nuclear facility, with a "I am sorry" sign placed to apologise for the lack of the nuclear bomb; there was not really much else in the level other than a few pickups and spawn points, which were placed very hurriedly at the last minute. I also decided to avoid making any changes to the base Lyra gameplay (other than increasing the player speed from 600 to 775 units per second and maximum acceleration from 2400 to 3200 to account for the level's large size) to start with in order to allow feedback on how the gameplay of Lyra would adapt to the geometry of my level. 
 
 Overall, this version of the level was not particularly good - it had basically one thing to do, the primary gimmick of the level was not even implemented and the level was poorly designed, with the ability to fall off being present. 
 
@@ -48,9 +48,11 @@ As you can see, nearly every single score except 9 was given to the level. The a
 
 ## Iteration 2 - Redesigning the Level
 
-It was pretty obvious that the level needed a large number of changes and basically a large redesign. To this point, the level was encased in order to prevent people from falling off of the map, the nuclear bomb was implemented (details on the implementation are explained below), the level was re-lit (via deleting the ambient light and placing point lights manually in all areas of the level) in order to provide more atmosphere to the level. Many aspects were added to the central area including pads on teleporters with weapon spawners (which can be reached with the "anti-gravity" pads) and a hidden area that can be used for cover and provides an additional weapon pickup.
+It was pretty obvious that the level needed a large number of changes and basically a large redesign. To this point, the level was encased in order to prevent people from falling off of the map, the nuclear bomb was implemented (details on the implementation are explained below), the level was re-lit (via deleting the ambient light and placing point lights manually in all areas of the level) in order to provide more atmosphere to the level. Many aspects were added to the central area including pads on teleporters with weapon spawners (which can be reached with the "anti-gravity" pads) and a hidden area that can be used for cover and provides an additional weapon pickup. It was also decided that the level needed to get smaller. The underground car park section was removed (although it had not actually been built out) and the nuclear bomb area was consolidated from several intermediate rooms to a single room connected by a cylindrical corridor.
 
-It was also decided that the level needed to get smaller. The underground car park section was removed (although it had not actually been built out) and the nuclear bomb area was consolidated from several intermediate rooms to a single room connected by a cylindrical corridor.
+Another decision that was made based on feedback (most Iteration 1 players stated that the player speed was too low) was to increaes the player's abilties a bit; player abilities underwent the following changes:
+
+
 
 (screenshot here)
 
@@ -85,9 +87,9 @@ As with Iteration 1, the first question that will be presented is the most impor
 
 <img width="791" height="361" alt="image" src="https://github.com/user-attachments/assets/7ac119b1-a139-4f20-9587-60e5ab085247" />
 
-The average score was effectively identical at a mediocre 5.61/10, but the standard deviation increased even more to 2.93. 
+The average score was effectively identical at a mediocre 5.61/10, but the standard deviation increased even more to 2.93. This means that the level was considered to be extremely controversial.
 
 
 ## Iteration 3
  
-Iteration 3 largely focused on tightening up the design; the main issue of Iteration 2 was an overzealous nuclear bomb 
+Iteration 3 largely focused on tightening up the design; the main issue of Iteration 2 was an overzealous nuclear bomb and therefore the 
