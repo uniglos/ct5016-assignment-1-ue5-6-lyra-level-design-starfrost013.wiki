@@ -4,7 +4,7 @@ The initial design and concept of the Nuclear Boxing Initiative level started in
 
 ![images](https://github.com/user-attachments/assets/ea6f7671-acd8-483e-a6c4-d081cb013b9c)
  
-_The safe zone Half-Life Deathmatch "crossfire" from outside_
+_The safe zone in the Half-Life Deathmatch map "crossfire" from outside_
 
 ![xrd-exrd](https://github.com/user-attachments/assets/16d645e3-3dd3-4e00-93f5-7f9915c2ee32) 
 
@@ -42,19 +42,21 @@ The feedback from the playtest of the first iteration of the level was an extrem
 
 <img width="801" height="404" alt="image" src="https://github.com/user-attachments/assets/3f638ea9-e519-4642-ba01-d3dab6277c78" />
 
-_The most common rating being 7/10 is interesting, as this is approximately similar to the average game review. This may be due to games having a level of inherent fun that rates their rating to the average observer above the average._
+_The most common rating being 7/10 is highly interesting, as this is approximately similar to the average game review. This may be due to games having a level of inherent fun that rates their rating to the average observer above the average._
 
 As you can see, nearly every single score except 9 was given to the level. The average rating of the level was a mediocre 5.65/10 and the standard deviation of this dataset is a fairly high 2.36; I doubt that the answers to this question are accurately showing the actual evaluation of the level and are more a comment on the feelings around the level's concept. The many further questions are more interesting; the level was rated as having a good concept (3.30) but with a high level of variation (you can't please everyone). The questions on gameplay were intended to evaluate the enjoyment of the base Lyra experience and tended to be very slightly above average. The actual level aspects were also considered to be a mixed bag by the playtesters; verticality was interestingly rated as 2.73 stars on average, despite there being very little actual verticality, and pickups were rated at a mere 2.08 stars on average, indicating the need ffor serious improvements. Routing was listed as 2.73 stars as well (probalby because there simply wasn't much to route around); the map was also generally considered too big and the player movement speed too small. However, the variety of the spawn points came in for praise (with 73% considering them "varied enough"). The main complaint about the map was a lack of nuclear bombs, as well as an overall lack of things to do, which caused every single player to focus themselves in the main spawn room. Notably, one particularly unhappy person called for the entire concept of the level to be changed.
 
 ## Iteration 2 - Redesigning the Level
 
-It was pretty obvious that the level needed a large number of changes and basically a large redesign. To this point, the level was encased in order to prevent people from falling off of the map, the nuclear bomb was implemetned
+It was pretty obvious that the level needed a large number of changes and basically a large redesign. To this point, the level was encased in order to prevent people from falling off of the map, the nuclear bomb was implemented (details on the implementation are explained below), the level was re-lit (via deleting the ambient light and placing point lights manually in all areas of the level) in order to provide more atmosphere to the level. Many aspects were added to the central area including pads on teleporters with weapon spawners (which can be reached with the "anti-gravity" pads) and a hidden area that can be used for cover and provides an additional weapon pickup.
+
+It was also decided that the level needed to get smaller. The underground car park section was removed (although it had not actually been built out) and the nuclear bomb area was consolidated from several intermediate rooms to a single room connected by a cylindrical corridor.
 
 (screenshot here)
 
 ### Nuclear Bomb Implementation
 
-I am not a particularly large fan of Blueprints, so I chose to implement the nuclear bomb as an Unreal Actor in C++ (visual scripting does not really flow with my way of working); aspects of the nuclear bomb's operation are exposed via `UPROPERTY`s in order to allow map makers to change aspects of the weapon's behaviour without having to modify its code. The nuke is implemented as a state machine with several states: 
+One of the most important tasks between Iterations 1 and 2 was implementing the "Nuclear" part of the "Nuclear Boxing Initiative"; the nuclear bomb weapon, which was not available in the first playtest due to time constraints. Implementation choices started with the language; I am not a particularly large fan of Blueprints, so I chose to implement the nuclear bomb as an Unreal Actor in C++ (visual scripting does not really flow with my way of working); aspects of the nuclear bomb's operation are exposed via `UPROPERTY`s in order to allow map makers to change aspects of the weapon's behaviour without having to modify its code. The nuke is implemented as a state machine with several states: 
 
 ***
 
@@ -67,11 +69,25 @@ I am not a particularly large fan of Blueprints, so I chose to implement the nuc
 **Fired**: The bomb will kill all players that are not within a radius specified by the UPROPERTY `safetyRadius`. They will not have any deaths awarded to them; this is a bug, but after evaluation of the implications of awarding kills it became a deliberate design decision that was kept as is. It was believed that it would not be fair to award kills or deaths for nuke victims; the combat advantage of temporarily incapacitating all of the players on the map is likely enough. After killing the players, the bomb will change to the state **Cooldown**.
 
 **Cooldown**: The bomb will print another message and count down from the contents of its UPROPERTY `cooldownTimeMS`. While this timer is running, it is not possible to activate the bomb. The bomb will change its state to **Unarmed** after the timer elapses.
- 
+
+The primary issue while developing the nuclear bomb was caused by my lack of experience with Unreal Engine, which caused a difficulty in determining how to kill all of the players on the map in a way that would replicate across to all clients; an additional issue was the fact that, while Unreal ships with a default player controller which provides a health/ability system for game developers to use, the Lyra developers had chosen not to use it and had instead chosen to implement their own gameplay system. The net result of this is a very annoying pattern in software design - the functions that were being called were succeeding when strictly considering the functions' intended behaviour and return values, but the game layer (Lyra) was simply ignoring them. As a result, a large amount of "programmatic spelunking" needed to be done in order to find the right and in fact a core-level change was seemingly required (a component of the Lyra character needed to have its visibility changed) in order to kill all of the players. 
+
+(images here)
+
+It was then discovered at the last minute that Unreal distinguishes between player controllers (which are not replicated) and states (which are) as a security measure against cheating in online games - the nuke was crashing all clients (due to leftover memory from players being removed) or doing nothing instead of killing their players due to attempting to access invalid memory, turning it into more of a griefing tactic than a weapon. However, the fix turned out to be pretty easy since the two classes basically have the same interface.
+
+(image here)
+
+
 ### Feedback
 
+As with Iteration 1, the first question that will be presented is the most important one - the overall evaluation question. I added some additional questions to the feedback form to rate the fairness and fun factor of each individual weapon becuase of the weapon rebalancing introduced between Iterations 1 and 2. 
+
 <img width="791" height="361" alt="image" src="https://github.com/user-attachments/assets/7ac119b1-a139-4f20-9587-60e5ab085247" />
+
+The average score was effectively identical at a mediocre 5.61/10, but the standard deviation increased even more to 2.93. 
 
 
 ## Iteration 3
  
+Iteration 3 largely focused on tightening up the design; the main issue of Iteration 2 was an overzealous nuclear bomb 
