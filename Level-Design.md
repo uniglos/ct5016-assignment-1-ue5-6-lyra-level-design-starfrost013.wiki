@@ -85,7 +85,7 @@ As with Iteration 1, the first question that will be presented is the most impor
 
 <img width="791" height="361" alt="image" src="https://github.com/user-attachments/assets/7ac119b1-a139-4f20-9587-60e5ab085247" />
 
-The average score was effectively identical at a mediocre 5.61/10, but the standard deviation increased even more to 2.93. This means that the level was considered to be extremely controversial. Whatever useful feedback may have been gained was simply 
+The average score was effectively identical at a mediocre 5.61/10, but the standard deviation increased even more to 2.93. This means that the level was considered to be extremely controversial. Whatever useful feedback may have been gained was simply overridden by the overwhelming power of the nuclear bomb weapon - it was so powerful its fairness rating was just 1.2!
 
 ## Iteration 3
  
